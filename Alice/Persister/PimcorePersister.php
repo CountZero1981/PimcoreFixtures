@@ -42,7 +42,7 @@ class PimcorePersister implements PersisterInterface
      * @param DataObject\Concrete|Document|Asset array [object] $objects instance to persist in the DB
      * @throws \Exception
      */
-    public function persist($object)
+    public function persist(object $object): void
     {
             switch (true) {
                 case $object instanceof AbstractElement:
@@ -119,9 +119,9 @@ class PimcorePersister implements PersisterInterface
     }
 
     /**
-     * @param AbstractObject $object
+     * @param object $object Any Pimcore model with a save() method (Redirect, Permission\Definition, Workspace, etc.)
      */
-    private function persistClassWithSave(AbstractObject $object)
+    private function persistClassWithSave(object $object): void
     {
         $object->save();
     }
@@ -160,7 +160,7 @@ class PimcorePersister implements PersisterInterface
         return $obj;
     }
 
-    public function flush()
+    public function flush(): void
     {
         // TODO: Implement flush() method.
     }
